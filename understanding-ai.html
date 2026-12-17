@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding AI Hiring | AI Hiring Ethics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>AI Hiring: Can AI Hire Fairly?</h1>
+    <p>Exploring fairness, accountability, and algorithmic bias in automated recruitment</p>
+</header>
+
+<nav class="top-nav" aria-label="Main Navigation">
+    <a href="index.html">01. Home</a>
+    <a href="understanding-ai.html" class="active">02. Understanding AI</a>
+    <a href="case-study.html">03. Case Study</a>
+    <a href="stakeholders.html">04. Stakeholders</a>
+    <a href="ethical-issues.html">05. Ethical Issues</a>
+    <a href="simulation.html">06. Simulation</a>
+    <a href="discussion.html">07. Discussion</a>
+</nav>
+
+<main class="page-container">
+
+    <h2>02. How Does AI Evaluate Job Applications?</h2>
+    <p class="intro">
+        Before analyzing the ethics of automated hiring, it helps to see how an application moves through an AI screening pipeline—and why companies use these tools despite their risks.
+    </p>
+
+    <div class="process-diagram" role="region" aria-label="Four-step diagram showing how AI screens and ranks job applications">
+        <div class="step">
+            <h3>1. Applicant Submits a Resume &amp; Assessment</h3>
+            <p>The system collects education, job titles, employment dates, skills, and sometimes automated test or video responses.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">&darr;</div>
+        <div class="step">
+            <h3>2. AI Extracts &amp; Weighs Features</h3>
+            <p>Natural Language Processing (NLP) and machine learning models compare applicant data against patterns from past "successful" hires.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">&darr;</div>
+        <div class="step">
+            <h3>3. Candidates Are Scored &amp; Ranked</h3>
+            <p>Applicants receive a match percentage or tier. Low-scoring applications may be automatically rejected without human review.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">&darr;</div>
+        <div class="step">
+            <h3>4. Employer Reviews Shortlist</h3>
+            <p>Human recruiters typically only interview the top-ranked candidates recommended by the algorithm.</p>
+        </div>
+    </div>
+
+    <h2>Why Do Companies Use AI? (Time, Labor &amp; Cost Trade-offs)</h2>
+    <p>
+        Hiring managers often face massive applicant pools. Understanding the resource trade-off explains why automated screening is so tempting for businesses:
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Factor</th>
+                <th>Manual Human Review</th>
+                <th>AI Automated Screening</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Speed &amp; Time</strong></td>
+                <td>Recruiters spend an average of 6–30 seconds per resume; 1,000 applications can take weeks to screen.</td>
+                <td>Screens and ranks 1,000+ resumes in seconds, cutting time-to-hire dramatically.</td>
+            </tr>
+            <tr>
+                <td><strong>Labor &amp; Financial Cost</strong></td>
+                <td>High recruiter labor hours and administrative overhead per open role.</td>
+                <td>Low per-applicant cost once software is licensed, freeing HR staff for interviews.</td>
+            </tr>
+            <tr>
+                <td><strong>Consistency vs. Bias Risk</strong></td>
+                <td>Can appreciate non-traditional career paths, but suffers from fatigue and unconscious human bias.</td>
+                <td>Applies rules consistently at scale, but systematically repeats any bias embedded in training data.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Where Can Algorithmic Bias Happen?</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Historical Hiring Data</h3>
+            <p>If an AI is trained on 10 years of company hires that were predominantly male or from elite universities, it learns to penalize resumes that do not match that profile.</p>
+        </div>
+        <div class="card">
+            <h3>Proxy Variables (Race, Age &amp; Gender)</h3>
+            <p>Even when race or age are removed, algorithms use "proxies"—such as graduation dates (indicating age), zip codes, or names of clubs—to infer protected traits.</p>
+        </div>
+        <div class="card">
+            <h3>Employment Gaps</h3>
+            <p>Automated filters frequently downgrade resumes with multi-year gaps, disproportionately hurting caregivers, parents, and individuals who took medical leave.</p>
+        </div>
+        <div class="card">
+            <h3>Disability-Related Barriers</h3>
+            <p>AI video interviews and personality assessments that score eye contact, speech cadence, or typing speed can unfairly penalize neurodivergent or disabled applicants.</p>
+        </div>
+    </div>
+
+    <details class="deep-dive-box">
+        <summary>Under the Hood: Technical Deep Dive for CS &amp; Tech Enthusiasts (Click to Expand)</summary>
+        <p>
+            <strong>How Machine Learning Creates Bias Without Explicit Rules:</strong> Developers rarely program an algorithm to reject older or minority applicants. Instead, supervised learning models optimize for a target variable—such as "past employees who received high performance reviews."
+        </p>
+        <ul>
+            <li><strong>Selection Bias in Training Sets:</strong> If underrepresented groups were rarely hired or promoted in the past, the model lacks positive training examples for those groups.</li>
+            <li><strong>Feature Weighting &amp; Proxies:</strong> High-dimensional embeddings can correlate seemingly neutral tokens (e.g., graduation year, university name, or career breaks) with protected demographic attributes.</li>
+            <li><strong>Black-Box Opacity:</strong> Proprietary neural networks often cannot generate human-readable explanations for why a specific candidate scored 62% instead of 85%.</li>
+        </ul>
+    </details>
+
+    <div class="bottom-nav">
+        <a href="index.html" class="nav-btn secondary">&larr; Previous: 01. Home</a>
+        <a href="case-study.html" class="nav-btn">Next: 03. Case Study (Mobley v. Workday) &rarr;</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>AI Hiring Ethics | Technology Ethics Case Study</p>
+</footer>
+
+</body>
+</html>

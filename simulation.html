@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Simulation | AI Hiring Ethics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>AI Hiring: Can AI Hire Fairly?</h1>
+    <p>Exploring fairness, accountability, and algorithmic bias in automated recruitment</p>
+</header>
+
+<nav class="top-nav" aria-label="Main Navigation">
+    <a href="index.html">01. Home</a>
+    <a href="understanding-ai.html">02. Understanding AI</a>
+    <a href="case-study.html">03. Case Study</a>
+    <a href="stakeholders.html">04. Stakeholders</a>
+    <a href="ethical-issues.html">05. Ethical Issues</a>
+    <a href="simulation.html" class="active">06. Simulation</a>
+    <a href="discussion.html">07. Discussion</a>
+</nav>
+
+<main class="page-container">
+
+    <h2>06. Interactive Simulation: Can You Make a Fair Hiring Decision?</h2>
+    <p class="intro">
+        Step into the shoes of a hiring manager with 250 applications to fill one Software Analyst role. First, choose your screening method—then see how your choice impacts both your recruiting metrics and real job applicants.
+    </p>
+
+    <div class="simulation-box">
+        <h3>Step 1: Choose Your Company's Screening Process</h3>
+        <p>Before reviewing the final shortlist, decide how your HR team will process incoming applications:</p>
+
+        <label for="decision"><strong>Select Hiring Approach:</strong></label>
+        <select id="decision">
+            <option value="">-- Choose an evaluation method --</option>
+            <option value="ai">1. Full Automation: Let AI automatically rank and reject anyone scoring below 80%</option>
+            <option value="human">2. Pure Manual Review: Turn off AI and have recruiters read all 250 resumes manually</option>
+            <option value="both">3. AI + Human Oversight: Use audited AI to group skills, with human review of all borderline resumes</option>
+        </select>
+
+        <button onclick="showResult()">Run Hiring Simulation</button>
+    </div>
+
+    <h3>Step 2: Meet Three Finalist Applicants</h3>
+    <div class="card-container">
+        <div class="card">
+            <h3>Sarah (Age 44)</h3>
+            <p><strong>Experience:</strong> 8 years in data analysis</p>
+            <p><strong>Details:</strong> Took a 2-year caregiving gap; older graduation year on resume.</p>
+            <p><strong>AI Score:</strong> <span id="sarah-score">Run simulation to see ranking</span></p>
+        </div>
+
+        <div class="card">
+            <h3>David (Age 26)</h3>
+            <p><strong>Experience:</strong> 4 years continuous employment</p>
+            <p><strong>Details:</strong> Graduated from a university heavily represented in past company hires.</p>
+            <p><strong>AI Score:</strong> <span id="david-score">Run simulation to see ranking</span></p>
+        </div>
+
+        <div class="card">
+            <h3>Alex (Age 29)</h3>
+            <p><strong>Experience:</strong> 5 years + strong portfolio</p>
+            <p><strong>Details:</strong> Neurodivergent applicant who requested a text-based alternative to the AI video interview.</p>
+            <p><strong>AI Score:</strong> <span id="alex-score">Run simulation to see ranking</span></p>
+        </div>
+    </div>
+
+    <div id="result" class="highlight" style="display: none;" aria-live="polite"></div>
+
+    <div class="bottom-nav">
+        <a href="ethical-issues.html" class="nav-btn secondary">&larr; Previous: 05. Ethical Issues</a>
+        <a href="discussion.html" class="nav-btn">Next: 07. Discussion &amp; Reflection &rarr;</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>AI Hiring Ethics | Technology Ethics Case Study</p>
+</footer>
+
+<script>
+function showResult() {
+    const decision = document.getElementById("decision").value;
+    const result = document.getElementById("result");
+    const sarahScore = document.getElementById("sarah-score");
+    const davidScore = document.getElementById("david-score");
+    const alexScore = document.getElementById("alex-score");
+
+    result.style.display = "block";
+
+    if (decision === "") {
+        result.innerHTML = "<p><strong>Please select a hiring approach in Step 1 first.</strong></p>";
+        return;
+    }
+
+    if (decision === "ai") {
+        sarahScore.textContent = "64% (Auto-Rejected)";
+        davidScore.textContent = "92% (Top Ranked)";
+        alexScore.textContent = "68% (Auto-Rejected)";
+
+        result.innerHTML = `
+            <h3>Outcome: Fast Hiring, High Algorithmic Bias</h3>
+            <p><strong>Hiring Manager Perspective:</strong> You saved 35 hours of recruiter time and filled the role in 4 days. However, you missed your two most experienced candidates and exposed your company to age and disability discrimination claims.</p>
+            <p><strong>Applicant Perspective:</strong> Sarah was penalized for her caregiving gap and graduation year, while Alex was penalized by an unaccommodated video-scoring algorithm. Neither received an explanation or human review.</p>
+        `;
+    } else if (decision === "human") {
+        sarahScore.textContent = "Reviewed by Human (Interviewed)";
+        davidScore.textContent = "Reviewed by Human (Interviewed)";
+        alexScore.textContent = "Reviewed by Human (Interviewed)";
+
+        result.innerHTML = `
+            <h3>Outcome: Fairer Individual Review, Severe Bottleneck</h3>
+            <p><strong>Hiring Manager Perspective:</strong> Reviewing all 250 resumes took 3 weeks and high labor costs. Two strong candidates accepted offers elsewhere while waiting, and recruiter fatigue still risked unconscious bias on later resumes.</p>
+            <p><strong>Applicant Perspective:</strong> Sarah and Alex both got a fair chance to explain their qualifications to a human, though the slow timeline created uncertainty for all applicants.</p>
+        `;
+    } else {
+        sarahScore.textContent = "Flagged for Gap -> Human Approved (90%)";
+        davidScore.textContent = "92% (Interviewed)";
+        alexScore.textContent = "Accommodated Review -> Human Approved (91%)";
+
+        result.innerHTML = `
+            <h3>Outcome: Balanced Efficiency &amp; Ethical Accountability</h3>
+            <p><strong>Hiring Manager Perspective:</strong> AI grouped applicants by core technical skills in minutes, cutting screening time by 60%, while mandatory human review of borderline scores ensured you interviewed all three qualified finalists.</p>
+            <p><strong>Applicant Perspective:</strong> Sarah's 8 years of experience were recognized despite her caregiving gap, and Alex was evaluated fairly on technical skill rather than video-interview mannerisms.</p>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>

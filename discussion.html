@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discussion &amp; Reflection | AI Hiring Ethics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>AI Hiring: Can AI Hire Fairly?</h1>
+    <p>Exploring fairness, accountability, and algorithmic bias in automated recruitment</p>
+</header>
+
+<nav class="top-nav" aria-label="Main Navigation">
+    <a href="index.html">01. Home</a>
+    <a href="understanding-ai.html">02. Understanding AI</a>
+    <a href="case-study.html">03. Case Study</a>
+    <a href="stakeholders.html">04. Stakeholders</a>
+    <a href="ethical-issues.html">05. Ethical Issues</a>
+    <a href="simulation.html">06. Simulation</a>
+    <a href="discussion.html" class="active">07. Discussion</a>
+</nav>
+
+<main class="page-container">
+
+    <h2>07. Discussion and Reflection</h2>
+    <p class="intro">
+        After exploring how AI hiring works, the <em>Mobley v. Workday</em> case, and the hiring simulation, reflect on the broader ethical questions surrounding automated recruitment.
+    </p>
+
+    <h3>Discussion Questions</h3>
+    <ol class="discussion-list">
+        <li>
+            Should companies be allowed to use AI systems to reject job applicants without human review? <strong>Why or why not?</strong>
+        </li>
+        <li>
+            Who benefits the most and who suffers the most when AI is used to make hiring decisions?
+        </li>
+        <li>
+            Who should be held legally and ethically responsible when an AI hiring system discriminates: the software developer, the employer, or both? <strong>Explain your reasoning.</strong>
+        </li>
+        <li>
+            Can an AI system trained on historically biased hiring data ever become completely fair? <strong>Why or why not?</strong>
+        </li>
+        <li>
+            Should job applicants have a legal right to know when AI evaluates their applications and receive an explanation if they are rejected? <strong>Why or why not?</strong>
+        </li>
+        <li>
+            Would you trust an AI system to decide whether you deserve an interview for your dream job? <strong>Why or why not?</strong>
+        </li>
+    </ol>
+
+    <div class="highlight">
+        <h3>Your Reflection</h3>
+        <p>
+            After learning about AI hiring systems and the <em>Mobley v. Workday</em> case, what do you think companies and developers should do to make automated hiring fairer?
+        </p>
+
+        <label for="reflection"><strong>Write your reflection below:</strong></label>
+        <textarea id="reflection" placeholder="Share your thoughts on fairness, efficiency, and accountability in AI hiring..."></textarea>
+
+        <button onclick="submitReflection()">Submit Reflection</button>
+        <p id="message" aria-live="polite"></p>
+    </div>
+
+    <h3>Final Thoughts</h3>
+    <p>
+        Artificial intelligence has the potential to make recruitment faster and more organized, but efficiency should never come at the expense of human dignity and equal opportunity. When algorithms shape who gets hired, organizations must ensure those systems are transparent, audited, and accountable to the people whose futures they affect.
+    </p>
+
+    <div class="bottom-nav">
+        <a href="simulation.html" class="nav-btn secondary">&larr; Previous: 06. Interactive Simulation</a>
+        <a href="index.html" class="nav-btn">Return to 01. Home &uarr;</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>AI Hiring Ethics | Technology Ethics Case Study</p>
+</footer>
+
+<script>
+function submitReflection() {
+    const reflection = document.getElementById("reflection").value;
+    const message = document.getElementById("message");
+
+    if (reflection.trim() === "") {
+        message.textContent = "Please write a reflection first.";
+    } else {
+        message.textContent = "Thank you for sharing your reflection! Your response has been recorded for your personal review.";
+    }
+}
+</script>
+
+</body>
+</html>
